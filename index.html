@@ -42,7 +42,16 @@
   .temp input{flex:1;accent-color:var(--accent)}
   .temp output{font-weight:700;font-size:22px;min-width:64px;text-align:right}
   .temp small{display:block;color:var(--muted);font-size:12px;font-weight:400}
-  .fake-geo{width:100%;margin-top:6px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px;font-size:13px;color:var(--muted);cursor:pointer}
+  .meteo-live{background:#eef5f4;border:1px solid #cfe2df;border-radius:11px;padding:12px 12px 10px;margin:4px 0 0}
+  .meteo-live legend{float:left;width:100%;margin-bottom:8px}
+  .geo-row{display:flex;gap:6px;clear:both}
+  .geo-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font:inherit;font-size:14px;background:#fff}
+  .geo-row button{border:0;background:var(--accent);color:#fff;border-radius:9px;padding:9px 14px;font-weight:600;cursor:pointer}
+  .geo-row button:disabled{opacity:.6;cursor:wait}
+  .geo-link{border:0;background:none;color:var(--water2);font-size:12.5px;padding:6px 0 0;cursor:pointer;text-decoration:underline}
+  .geo-status{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+  .geo-status b{color:var(--ink)}
+  .geo-status.err{color:#a33}
   /* résultats */
   .results{display:flex;flex-direction:column;gap:18px}
   .hero{display:grid;grid-template-columns:1fr 260px;gap:0;padding:0;overflow:hidden}
@@ -105,7 +114,15 @@
         <output id="tempOut">16 °C<small>tempérée</small></output>
       </div>
     </fieldset>
-    <button class="fake-geo" type="button" onclick="this.textContent='Fonction à venir : météo et vent récupérés automatiquement selon votre position.'">📍 Remplir automatiquement avec la météo de mon spot</button>
+    <fieldset class="meteo-live">
+      <legend>📍 Météo en direct de mon spot</legend>
+      <form id="geoForm" class="geo-row">
+        <input id="city" type="text" placeholder="Ville ou lieu (ex. Annecy)" autocomplete="off" aria-label="Ville ou lieu de pêche">
+        <button type="submit">Remplir</button>
+      </form>
+      <button type="button" class="geo-link" id="geoMe">ou utiliser ma position</button>
+      <div id="geoStatus" class="geo-status" role="status"></div>
+    </fieldset>
   </section>
 
   <section class="results" id="results" aria-live="polite"></section>
@@ -329,6 +346,86 @@ function update(){
    </article>`;
 }
 update();
+
+/* ---------- Météo en direct (Open-Meteo, gratuit, sans clé) ---------- */
+const geoStatus=document.getElementById('geoStatus');
+const setStatus=(html,err)=>{geoStatus.innerHTML=html;geoStatus.classList.toggle('err',!!err);};
+
+async function geocode(q){
+  const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=fr&format=json`);
+  const j=await r.json();
+  if(!j.results||!j.results.length) throw new Error('Lieu introuvable. Essayez une ville proche.');
+  const p=j.results[0];
+  return {lat:p.latitude,lon:p.longitude,name:[p.name,p.admin1].filter(Boolean).join(', ')};
+}
+
+async function fillFromWeather(lat,lon,name){
+  const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}`+
+    `&current=temperature_2m,wind_speed_10m,cloud_cover,precipitation,weather_code,pressure_msl,is_day`+
+    `&hourly=pressure_msl&daily=temperature_2m_mean,sunrise,sunset&past_days=7&forecast_days=1&timezone=auto`;
+  const j=await (await fetch(url)).json();
+  const cur=j.current;
+
+  // Vent (km/h)
+  const wind = cur.wind_speed_10m<8?'calme':cur.wind_speed_10m<25?'ride':'fort';
+
+  // Tendance de pression sur 6 h
+  const times=j.hourly.time, pres=j.hourly.pressure_msl;
+  const idx=Math.max(0,times.findIndex(t=>t>cur.time)-1);
+  const p6=pres[Math.max(0,idx-6)], trend=cur.pressure_msl-p6;
+
+  // Météo
+  const code=cur.weather_code;
+  let meteo;
+  if(code>=95 || (trend<=-3 && cur.cloud_cover>60)) meteo='orage';
+  else if(cur.precipitation>0 || (code>=51&&code<=67) || (code>=80&&code<=82)) meteo='pluie';
+  else if(trend>=3 && cur.cloud_cover<35) meteo='front';
+  else if(cur.cloud_cover<35) meteo='soleil';
+  else meteo='nuageux';
+
+  // Moment de la journée
+  const now=new Date(cur.time).getTime();
+  const today=j.daily.time.length-1;
+  const sr=new Date(j.daily.sunrise[today]).getTime(), ss=new Date(j.daily.sunset[today]).getTime();
+  const H=90*60*1000;
+  const moment = !cur.is_day ? 'nuit' : (Math.abs(now-sr)<H||Math.abs(now-ss)<H) ? 'aube' : 'journee';
+
+  // Température de l'eau estimée : moyenne de l'air sur 7 jours
+  const means=j.daily.temperature_2m_mean.slice(0,-1).filter(v=>v!=null);
+  const avg=means.reduce((a,b)=>a+b,0)/Math.max(1,means.length);
+  const water=Math.round(Math.min(28,Math.max(1,avg)));
+
+  Object.assign(state,{wind,meteo,moment,temp:water});
+  tempEl.value=water;
+  update();
+
+  const lbl=(k,v)=>GROUPS.find(g=>g.key===k).opts.find(o=>o[0]===v)[1];
+  const arrow=trend<=-1?'↘ en baisse':trend>=1?'↗ en hausse':'→ stable';
+  setStatus(`<b>${name}</b> : ${Math.round(cur.temperature_2m)} °C dans l'air, vent ${Math.round(cur.wind_speed_10m)} km/h, ${cur.cloud_cover} % de nuages, pression ${Math.round(cur.pressure_msl)} hPa (${arrow}).<br>`+
+    `Rempli : ${lbl('meteo',meteo)} · vent ${lbl('wind',wind).toLowerCase()} · ${lbl('moment',moment).toLowerCase()} · eau ≈ <b>${water} °C</b> (estimée d'après les 7 derniers jours, à corriger si vous la connaissez).<br>`+
+    `Il reste à choisir vous-même la couleur de l'eau, le poste et la profondeur.`);
+}
+
+async function run(getPlace){
+  const btn=document.querySelector('#geoForm button'); btn.disabled=true;
+  setStatus('Récupération de la météo…');
+  try{ const p=await getPlace(); await fillFromWeather(p.lat,p.lon,p.name); }
+  catch(e){ setStatus(e instanceof TypeError || !e.message ? 'Impossible de joindre le service météo. Vérifiez votre connexion internet.' : e.message, true); }
+  finally{ btn.disabled=false; }
+}
+
+document.getElementById('geoForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const q=document.getElementById('city').value.trim();
+  if(!q){ setStatus('Tapez le nom d\'une ville ou d\'un lieu.',true); return; }
+  run(()=>geocode(q));
+});
+document.getElementById('geoMe').addEventListener('click',()=>{
+  if(!navigator.geolocation){ setStatus('Votre navigateur ne permet pas la géolocalisation.',true); return; }
+  run(()=>new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(
+    p=>res({lat:p.coords.latitude,lon:p.coords.longitude,name:'Votre position'}),
+    ()=>rej(new Error('Position refusée ou indisponible. Tapez plutôt une ville.')),{timeout:10000})));
+});
 </script>
 </body>
 </html>
