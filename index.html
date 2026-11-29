@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Bon Leurre — quel leurre pour vos conditions de pêche ?</title>
+<style>
+  :root{
+    --paper:#f3efe6; --card:#fbf9f4; --ink:#1b2a2f; --muted:#5d6b6e; --line:#ddd6c8;
+    --accent:#c4532d; --accent-soft:#f3ddd2; --water:#7fc4c9; --water2:#4f98a3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+  header{position:relative;overflow:hidden;color:#fff;padding:28px 32px 70px;
+    background:linear-gradient(180deg,#16323a 0%,#1f4650 55%,var(--water2) 100%);transition:background .6s}
+  header .wrap{max-width:1180px;margin:0 auto;position:relative;z-index:2}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.02em}
+  .brand svg{width:30px;height:30px}
+  nav{float:right;display:flex;gap:22px;font-size:14px;opacity:.85}
+  nav a{color:#fff;text-decoration:none}
+  h1{font-size:40px;line-height:1.1;margin:34px 0 10px;max-width:720px;font-weight:600}
+  header p{max-width:620px;opacity:.85;margin:0;font-size:16px}
+  .waves{position:absolute;left:0;right:0;bottom:-1px;height:60px;z-index:1}
+  .waves path{transition:fill .6s}
+  main{max-width:1180px;margin:-30px auto 40px;padding:0 20px;display:grid;grid-template-columns:420px 1fr;gap:24px;position:relative;z-index:3}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .panel h2{font-size:20px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+  .presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+  .presets button{border:1px dashed var(--line);background:transparent;border-radius:20px;padding:5px 11px;font-size:12.5px;color:var(--muted);cursor:pointer}
+  .presets button:hover{border-color:var(--accent);color:var(--accent)}
+  fieldset{border:0;margin:0 0 16px;padding:0}
+  legend{font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:7px;padding:0}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px;font-size:13.5px;cursor:pointer;display:flex;align-items:center;gap:7px;color:var(--ink);transition:all .15s}
+  .chip:hover:not(:disabled){border-color:#b8ae9b}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip:disabled{opacity:.35;cursor:not-allowed}
+  .dot{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.2);flex:none}
+  .temp{display:flex;align-items:center;gap:14px}
+  .temp input{flex:1;accent-color:var(--accent)}
+  .temp output{font-weight:700;font-size:22px;min-width:64px;text-align:right}
+  .temp small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+  .fake-geo{width:100%;margin-top:6px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px;font-size:13px;color:var(--muted);cursor:pointer}
+  /* résultats */
+  .results{display:flex;flex-direction:column;gap:18px}
+  .hero{display:grid;grid-template-columns:1fr 260px;gap:0;padding:0;overflow:hidden}
+  .hero .txt{padding:24px}
+  .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:5px}
+  .hero h3{font-size:32px;margin:10px 0 2px;line-height:1.1}
+  .rig{color:var(--muted);margin:0 0 12px}
+  .why{margin:12px 0 0;padding:0;list-style:none}
+  .why li{padding:5px 0 5px 22px;position:relative;font-size:14px}
+  .why li:before{content:"";position:absolute;left:2px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--water2)}
+  .visual{background:linear-gradient(180deg,var(--water),var(--water2));display:flex;align-items:center;justify-content:center;transition:background .6s;position:relative}
+  .visual svg{width:220px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25));transform:rotate(-6deg)}
+  .visual .cap{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#fff;font-size:12px;opacity:.85}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid3 .panel h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .big{font-size:20px;font-weight:700;margin:0 0 6px}
+  .swatches{display:flex;gap:6px;margin:8px 0}
+  .sw{flex:1;height:34px;border-radius:7px;border:1px solid rgba(0,0,0,.12);position:relative}
+  .swlab{display:flex;gap:6px}
+  .swlab span{flex:1;font-size:11px;color:var(--muted);text-align:center;line-height:1.2}
+  .alts .row{display:grid;grid-template-columns:28px 1fr 150px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+  .alts .row:first-of-type{border-top:0}
+  .rank{font-weight:700;color:var(--muted);font-size:18px}
+  .alts b{display:block}
+  .alts small{color:var(--muted)}
+  .bar{height:8px;background:#ece6da;border-radius:5px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--water2);border-radius:5px;transition:width .4s}
+  .note{font-size:12.5px;color:var(--muted);text-align:center;margin:8px 0 0}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;padding:10px 0 30px}
+  .fade{animation:fade .35s ease}
+  @keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @media (max-width:980px){main{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.visual{min-height:170px}.grid3{grid-template-columns:1fr}nav{display:none}h1{font-size:30px}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap">
+    <nav><a href="#">Le guide</a><a href="#">Les leurres</a><a href="#">Mes sorties</a><a href="#">Connexion</a></nav>
+    <div class="brand serif">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M3 16c5-7 13-9 20-5l6-4-2 9 2 9-6-4c-7 4-15 2-20-5z" fill="#fff" opacity=".95"/><circle cx="10" cy="15" r="1.6" fill="#16323a"/></svg>
+      Le Bon Leurre
+    </div>
+    <h1 class="serif">Dites-nous comment est l'eau, on vous dit quoi mettre au bout du fil.</h1>
+    <p>Couleur de l'eau, température, spot, vent, météo : réglez vos conditions du jour et obtenez le type de leurre, la couleur, la taille et l'animation qui ont le plus de chances de marcher.</p>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 60" preserveAspectRatio="none"><path id="wave" d="M0 30 C240 60 480 0 720 26 C960 52 1200 8 1440 30 L1440 60 L0 60 Z" fill="#f3efe6"/></svg>
+</header>
+
+<main>
+  <section class="panel" aria-label="Conditions de pêche">
+    <h2 class="serif">Vos conditions</h2>
+    <p class="sub">Tout se met à jour en direct.</p>
+    <div class="presets" id="presets"></div>
+    <div id="form"></div>
+    <fieldset>
+      <legend>Température de l'eau</legend>
+      <div class="temp">
+        <input type="range" id="temp" min="0" max="30" step="1" value="16" aria-label="Température de l'eau">
+        <output id="tempOut">16 °C<small>tempérée</small></output>
+      </div>
+    </fieldset>
+    <button class="fake-geo" type="button" onclick="this.textContent='Fonction à venir : météo et vent récupérés automatiquement selon votre position.'">📍 Remplir automatiquement avec la météo de mon spot</button>
+  </section>
+
+  <section class="results" id="results" aria-live="polite"></section>
+</main>
+
+<footer>Maquette — Le Bon Leurre · Les recommandations sont indicatives : rien ne remplace l'observation au bord de l'eau.</footer>
+
+<script>
+/* ---------- Options du formulaire ---------- */
+const GROUPS = [
+  {key:'env', label:'Où pêchez-vous ?', opts:[['riviere','Rivière'],['lac','Lac / réservoir'],['etang','Étang'],['canal','Canal'],['mer','Mer / estuaire']]},
+  {key:'species', label:'Poisson recherché', opts:[['tous','Peu importe'],['brochet','Brochet'],['sandre','Sandre'],['perche','Perche'],['blackbass','Black-bass'],['truite','Truite'],['bar','Bar']]},
+  {key:'clarity', label:'Couleur de l\'eau', opts:[['claire','Claire','#9fd3cf'],['teintee','Légèrement teintée','#7ea98a'],['trouble','Trouble','#9b8a5a'],['boueuse','Boueuse / crue','#6e5236']]},
+  {key:'meteo', label:'Météo', opts:[['soleil','☀️ Grand soleil'],['nuageux','☁️ Couvert'],['pluie','🌧️ Pluie'],['orage','⛈️ Orage qui arrive'],['front','🥶 Après un coup de froid']]},
+  {key:'wind', label:'Vent', opts:[['calme','Calme, eau lisse'],['ride','Léger, petite ride'],['fort','Fort, vagues']]},
+  {key:'moment', label:'Moment de la journée', opts:[['aube','Aube / crépuscule'],['journee','Pleine journée'],['nuit','Nuit']]},
+  {key:'structure', label:'Type de poste', opts:[['libre','Eau libre'],['herbiers','Herbiers'],['bois','Bois / obstacles'],['rochers','Rochers / cailloux'],['courant','Veine de courant']]},
+  {key:'depth', label:'Profondeur du poste', opts:[['faible','Moins de 2 m'],['moyen','2 à 5 m'],['profond','Plus de 5 m']]}
+];
+const SPECIES_ENV = {brochet:['riviere','lac','etang','canal'],sandre:['riviere','lac','etang','canal'],perche:['riviere','lac','etang','canal'],blackbass:['riviere','lac','etang','canal'],truite:['riviere','lac'],bar:['mer'],tous:['riviere','lac','etang','canal','mer']};
+
+const PRESETS = [
+  {name:'Matin d\'été sur étang', c:{env:'etang',species:'blackbass',clarity:'teintee',temp:23,wind:'calme',meteo:'soleil',moment:'aube',structure:'herbiers',depth:'faible'}},
+  {name:'Hiver en rivière', c:{env:'riviere',species:'perche',clarity:'claire',temp:5,wind:'ride',meteo:'front',moment:'journee',structure:'rochers',depth:'moyen'}},
+  {name:'Rivière en crue', c:{env:'riviere',species:'brochet',clarity:'boueuse',temp:11,wind:'fort',meteo:'pluie',moment:'journee',structure:'bois',depth:'faible'}},
+  {name:'Sandre au réservoir', c:{env:'lac',species:'sandre',clarity:'teintee',temp:13,wind:'ride',meteo:'nuageux',moment:'aube',structure:'rochers',depth:'profond'}},
+  {name:'Bar de nuit', c:{env:'mer',species:'bar',clarity:'claire',temp:17,wind:'calme',meteo:'nuageux',moment:'nuit',structure:'rochers',depth:'faible'}}
+];
+
+/* ---------- Base de leurres ---------- */
+const LURES = [
+ {id:'shad',name:'Leurre souple (shad)',rig:'Sur tête plombée ou en montage texan',vib:2,flash:1,silh:2,speed:['slow','med'],depth:['shallow','mid','deep'],species:['brochet','sandre','perche','blackbass','bar'],env:['riviere','lac','etang','canal','mer'],desc:'Le couteau suisse : on adapte le poids de la tête à la profondeur et au courant.'},
+ {id:'finesse',name:'Finesse (drop shot / ned rig)',rig:'Petit souple sur hameçon fin, plomb de 3 à 10 g',vib:0,flash:0,silh:1,speed:['slow'],depth:['mid','deep'],species:['perche','sandre','blackbass','truite'],env:['riviere','lac','etang','canal'],desc:'Présentation discrète, presque immobile, pour poissons méfiants ou apathiques.'},
+ {id:'jig',name:'Jig (rubber jig)',rig:'Jig 7 à 21 g avec un trailer souple',vib:1,flash:0,silh:3,speed:['slow'],depth:['mid','deep'],species:['blackbass','perche','sandre','brochet'],env:['lac','etang','riviere','canal'],desc:'Grosse silhouette type écrevisse, à gratter au fond et dans les obstacles.'},
+ {id:'spinnerbait',name:'Spinnerbait',rig:'10 à 21 g, palettes saule (eau claire) ou Colorado (eau colorée)',vib:3,flash:3,silh:3,speed:['med','fast'],depth:['shallow','mid'],species:['brochet','blackbass','perche'],env:['lac','etang','riviere','canal'],desc:'Vibrations et éclats puissants, passe dans les obstacles, roi de l\'eau colorée et du vent.'},
+ {id:'chatter',name:'Chatterbait (vibrating jig)',rig:'10 à 18 g avec trailer shad',vib:3,flash:1,silh:3,speed:['med'],depth:['shallow','mid'],species:['blackbass','brochet'],env:['lac','etang','canal','riviere'],desc:'Vibration saccadée très forte, efficace en bordure d\'herbiers et en eau teintée.'},
+ {id:'crank',name:'Crankbait',rig:'Bavette choisie selon la profondeur visée (1 à 5 m)',vib:3,flash:1,silh:2,speed:['med','fast'],depth:['shallow','mid','deep'],species:['blackbass','perche','brochet','sandre'],env:['lac','etang','riviere','canal'],desc:'Plonge et vibre fort, rebondit sur les cailloux et le bois pour déclencher l\'attaque.'},
+ {id:'jerk',name:'Jerkbait (minnow suspending)',rig:'Poisson nageur 8 à 13 cm à flottabilité neutre',vib:1,flash:2,silh:2,speed:['slow','med'],depth:['shallow','mid'],species:['brochet','blackbass','perche','truite','bar'],env:['lac','etang','riviere','canal','mer'],desc:'Animé par tirées sèches et longues pauses : la référence en eau claire et fraîche.'},
+ {id:'spinner',name:'Cuillère tournante',rig:'Taille 1 à 4, palette argent, or ou cuivre',vib:2,flash:3,silh:1,speed:['med'],depth:['shallow','mid'],species:['truite','perche','brochet'],env:['riviere','lac','etang','canal'],desc:'Simple et redoutable en rivière, la palette tourne même dans le courant.'},
+ {id:'lipless',name:'Lipless / vibration',rig:'Leurre sans bavette de 10 à 25 g',vib:3,flash:2,silh:2,speed:['fast','med'],depth:['shallow','mid','deep'],species:['blackbass','perche','sandre','bar','brochet'],env:['lac','etang','canal','mer','riviere'],desc:'Prospection rapide de grandes zones, avec des billes qui font du bruit.'},
+ {id:'topwater',name:'Leurre de surface (stickbait / popper)',rig:'Walking the dog ou popper de 7 à 13 cm',vib:1,flash:1,silh:2,speed:['med','fast'],depth:['surface'],species:['blackbass','brochet','perche','bar'],env:['lac','etang','riviere','canal','mer'],desc:'Attaques spectaculaires en surface quand l\'eau est calme et la lumière basse.'},
+ {id:'frog',name:'Frog (grenouille)',rig:'Leurre creux anti-herbe',vib:0,flash:0,silh:3,speed:['slow','med'],depth:['surface'],species:['blackbass','brochet'],env:['etang','lac','canal'],desc:'Se pêche par-dessus les nénuphars et les herbiers denses, sans s\'accrocher.'},
+ {id:'swimbait',name:'Swimbait (gros leurre nageur)',rig:'Leurre articulé ou souple de 15 à 25 cm',vib:1,flash:1,silh:3,speed:['slow','med'],depth:['shallow','mid'],species:['brochet','bar'],env:['lac','riviere','etang','mer'],desc:'Gros volume pour gros poissons, nage réaliste en ramenée lente.'},
+ {id:'ondulante',name:'Cuillère ondulante',rig:'Cuillère de 15 à 40 g',vib:2,flash:3,silh:2,speed:['med'],depth:['mid','deep'],species:['brochet','truite','bar'],env:['lac','riviere','mer'],desc:'Se lance très loin et lance des éclats de lumière en descendant.'},
+ {id:'metal',name:'Casting jig (metal jig)',rig:'Leurre métallique de 10 à 40 g',vib:1,flash:3,silh:1,speed:['fast'],depth:['mid','deep'],species:['bar','perche','sandre'],env:['mer','lac'],desc:'Lancers très longs et animation rapide, idéal sur les chasses.'},
+ {id:'slug',name:'Slug / souple finesse mer',rig:'Souple de 10 à 15 cm sur tête légère ou texan',vib:0,flash:1,silh:2,speed:['slow','med'],depth:['shallow','mid'],species:['bar'],env:['mer'],desc:'Nage juste sous la surface, très naturelle : parfait en eau claire et calme.'}
+];
+
+/* ---------- Moteur de recommandation ---------- */
+function scoreLure(l,c){
+  let s=50; const why=[];
+  const add=(v,msg)=>{s+=v; if(msg && v>=7) why.push({v,msg});};
+  const has=(a,x)=>a.includes(x);
+  const sp=map=>Math.max(...l.speed.map(x=>map[x]||0));
+  const discreet=['finesse','slug','jerk'].includes(l.id);
+
+  // Couleur de l'eau
+  if(c.clarity==='claire'){ add((3-l.vib)*3+(3-l.silh)*2,'Eau claire : le poisson voit loin, une présentation discrète rassure'); if(discreet) add(10,'Excellent en eau claire où le poisson inspecte le leurre'); }
+  if(c.clarity==='teintee'){ add(l.flash*2+(l.vib>=2?3:0)); }
+  if(c.clarity==='trouble'){ add(l.vib*4+l.silh*2,'Eau trouble : vibrations et silhouette marquée pour être repéré'); if(discreet) add(-12); }
+  if(c.clarity==='boueuse'){ add(l.vib*6+l.silh*3,'Eau boueuse : le poisson chasse aux vibrations, via sa ligne latérale'); if(discreet) add(-20); if(has(l.depth,'surface')) add(-8); }
+
+  // Température
+  const t=c.temp;
+  if(t<8){ add(sp({slow:14,med:0,fast:-14}),'Eau froide : poissons au ralenti, il faut une ramenée lente'); if(has(l.depth,'deep')) add(8,'En eau froide, le poisson se tient près du fond'); if(has(l.depth,'surface')) add(-25); if(l.id==='jerk') add(6); }
+  else if(t<14){ add(sp({slow:6,med:6,fast:-4})); if(has(l.depth,'surface')) add(-10); if(l.id==='jerk') add(10,'Le jerkbait et ses pauses sont redoutables en eau fraîche'); }
+  else if(t<=22){ add(sp({slow:0,med:6,fast:8}),'Eau tempérée : poissons actifs, on peut pêcher vite et couvrir du terrain'); if(has(l.depth,'surface')) add(6); }
+  else { if(has(l.depth,'surface')) add(7,'Eau chaude : forte activité en surface'); if(has(l.depth,'deep')) add(5); if(l.id==='frog') add(8); add(sp({fast:3})); }
+
+  // Vent
+  if(c.wind==='calme'){ if(has(l.depth,'surface')) add(10,'Eau lisse : conditions idéales pour la surface'); if(discreet) add(5); }
+  if(c.wind==='ride'){ if(['crank','spinnerbait','jerk','chatter'].includes(l.id)) add(7,'Une petite ride casse la lumière et rend le poisson moins méfiant'); }
+  if(c.wind==='fort'){ add(l.vib*4+l.flash*2,'Vent fort : l\'eau brassée demande un leurre qui vibre et brille'); if(has(l.depth,'surface')) add(-18); if(discreet) add(-8); }
+
+  // Météo
+  if(c.meteo==='soleil'){ if(has(l.depth,'deep')) add(6); if(has(l.depth,'surface')) add(-8); }
+  if(c.meteo==='nuageux'){ if(has(l.depth,'surface')) add(6); if(['spinnerbait','chatter','crank','lipless'].includes(l.id)) add(7,'Ciel couvert : poissons plus mobiles, les leurres de recherche paient'); }
+  if(c.meteo==='pluie'){ if(has(l.depth,'surface')) add(5); add(l.vib*3,'La pluie colore l\'eau en surface et active les carnassiers'); }
+  if(c.meteo==='orage'){ add(sp({fast:10,med:4}),'Pression qui chute avant l\'orage : souvent une vraie frénésie alimentaire'); add(l.vib*2); }
+  if(c.meteo==='front'){ add(sp({slow:12,med:0,fast:-12}),'Après un coup de froid, les poissons boudent : il faut ralentir'); if(['finesse','jig','slug','shad'].includes(l.id)) add(10,'Présentation lente au fond, la meilleure option sur poissons apathiques'); if(has(l.depth,'surface')) add(-12); }
+
+  // Moment
+  if(c.moment==='aube'){ if(has(l.depth,'surface')) add(12,'Lumière basse : c\'est le moment roi de la surface'); }
+  if(c.moment==='journee'){ if(has(l.depth,'surface')) add(-6); if(has(l.depth,'deep')) add(4); }
+  if(c.moment==='nuit'){ add(l.vib*3 - l.flash*2,'De nuit, le poisson repère le leurre aux vibrations et à sa silhouette'); if(has(l.depth,'surface') && l.silh>=2) add(6); if(['slug','swimbait'].includes(l.id)) add(8,'Nage lente et régulière, idéale de nuit'); }
+
+  // Poste
+  const S=c.structure;
+  const st={
+    herbiers:{frog:22,spinnerbait:10,chatter:10,shad:6,topwater:4,crank:-10,lipless:-6,spinner:-8,ondulante:-10,metal:-12,jerk:-4},
+    bois:{jig:12,spinnerbait:10,shad:6,crank:5,spinner:-8,ondulante:-8,metal:-10,swimbait:-4},
+    rochers:{crank:8,jig:8,finesse:6,shad:5,metal:4},
+    libre:{swimbait:7,jerk:6,lipless:6,metal:9,ondulante:7,frog:-15},
+    courant:{spinner:13,shad:6,jerk:5,ondulante:4,frog:-15,topwater:-4,finesse:-4}
+  }[S]||{};
+  const msgs={herbiers:'Passe dans les herbiers sans s\'accrocher',bois:'Se faufile dans les obstacles où se cachent les carnassiers',rochers:'Travaille bien au contact des cailloux',libre:'Parfait pour prospecter l\'eau libre',courant:'Tient bien sa nage dans le courant'};
+  if(st[l.id]) add(st[l.id],msgs[S]);
+
+  // Profondeur
+  if(c.depth==='faible'){ if(l.depth.includes('surface')||l.depth.includes('shallow')) add(6); if(l.depth.length===1&&l.depth[0]==='deep') add(-10); if(!l.depth.includes('shallow')&&!l.depth.includes('surface')) add(-8); }
+  if(c.depth==='moyen'){ if(l.depth.includes('mid')) add(6); }
+  if(c.depth==='profond'){ if(l.depth.includes('deep')) add(12,'Descend sans souci dans les couches profondes'); if(l.depth.includes('surface')) add(-15); else if(!l.depth.includes('deep')) add(-6); }
+
+  why.sort((a,b)=>b.v-a.v);
+  return {lure:l,score:s,why:[...new Set(why.map(w=>w.msg))].slice(0,4)};
+}
+
+function colorAdvice(c){
+  const light = c.moment==='nuit' ? 'nuit' : ((c.meteo==='soleil' && c.moment==='journee') ? 'fort' : 'faible');
+  if(light==='nuit') return {title:'Sombre et contrasté', text:'De nuit, une silhouette noire se découpe sur le ciel. En mer, le blanc nacré marche aussi très bien.', sw:[['#141414','Noir'],['#2a2350','Noir violet'],['#f1efe6','Blanc nacré']]};
+  const T={
+    claire:{fort:{title:'Naturel translucide',text:'En eau claire et forte lumière, imitez au plus près les poissons fourrage : coloris ghost, translucides, discrets.',sw:[['#d7e3dc','Ghost'],['#9fb3a3','Ablette'],['#c8cfd4','Argent']]},
+            faible:{title:'Naturel à reflets',text:'Restez naturel mais ajoutez du reflet (flancs holographiques ou argent) pour capter le peu de lumière.',sw:[['#8ea89a','Gardon'],['#cfd8de','Holo argent'],['#6f8a5b','Perchette']]}},
+    teintee:{fort:{title:'Naturel contrasté',text:'Coloris perche, or et cuivre : assez naturels pour rassurer, assez marqués pour être vus.',sw:[['#7a8b3a','Perche'],['#c9973b','Or'],['#b2643a','Cuivre']]},
+             faible:{title:'Vif et lumineux',text:'Lumière basse et eau teintée : passez au chartreuse, firetiger ou blanc pour vous faire remarquer.',sw:[['#c9e23b','Chartreuse'],['#e5862f','Firetiger'],['#f4f1e8','Blanc']]}},
+    trouble:{fort:{title:'Chartreuse et or',text:'En eau trouble, misez sur le chartreuse, le blanc et des palettes dorées qui accrochent la lumière.',sw:[['#c9e23b','Chartreuse'],['#f4f1e8','Blanc'],['#d4a640','Palette or']]},
+             faible:{title:'Fluo et sombre',text:'Peu de lumière en eau trouble : jouez sur le contraste, chartreuse fluo ou silhouettes noir/bleu.',sw:[['#d7f23a','Fluo'],['#1d2440','Noir / bleu'],['#e5862f','Firetiger']]}},
+    boueuse:{fort:{title:'Silhouette sombre',text:'Dans l\'eau boueuse, le noir/bleu se voit le mieux en contre-jour ; le chartreuse fluo en alternative.',sw:[['#141a2e','Noir / bleu'],['#d7f23a','Chartreuse fluo'],['#3a2a20','Brun']]},
+             faible:{title:'Noir et fluo',text:'Contraste maximal : silhouette noire ou leurre fluo, couplé à de fortes vibrations.',sw:[['#141414','Noir'],['#d7f23a','Fluo'],['#cf3a2b','Rouge']]}}
+  };
+  return T[c.clarity][light];
+}
+
+function sizeAdvice(c,lure){
+  const base={brochet:[12,20],sandre:[7,12],perche:[5,8],blackbass:[7,12],truite:[4,7],bar:[10,15],tous:[7,12]}[c.species];
+  let [a,b]=base, note='';
+  if(c.temp<8 && c.species!=='brochet'){ a=Math.max(3,a-2); b=Math.max(a+2,b-3); note='On réduit la taille : en eau froide, les poissons préfèrent une petite bouchée.'; }
+  else if(c.temp<8 && c.species==='brochet'){ note='En hiver, le brochet apprécie un gros leurre animé lentement.'; }
+  else if(c.clarity==='trouble'||c.clarity==='boueuse'){ a+=2; b+=3; note='On grossit la silhouette pour qu\'elle soit repérée dans l\'eau colorée.'; }
+  else if(c.clarity==='claire'){ note='Restez sur la taille des proies naturelles du moment.'; }
+  else note='Taille standard, à adapter aux poissons fourrage présents.';
+  if(lure.id==='spinner') return {v:'Taille 1 à 4', note};
+  if(lure.id==='metal'||lure.id==='ondulante') return {v:(c.depth==='profond'?'20 à 40 g':'10 à 20 g'), note:'Le poids compte plus que la taille : choisissez-le selon la distance et la profondeur.'};
+  return {v:`${a} à ${b} cm`, note};
+}
+
+function animAdvice(c,lure){
+  if(c.meteo==='front'||c.temp<8) return {v:'Très lente, avec pauses', note:'Laissez le leurre au fond ou en suspension plusieurs secondes : les touches viennent souvent pendant la pause.'};
+  if(lure.depth.includes('surface') && lure.depth.length===1) return {v:'Zigzag ou « pop », pauses', note:'Marquez des pauses après chaque série d\'animations, et ne ferrez qu\'en sentant le poids du poisson.'};
+  if(c.temp<14) return {v:'Lente à moyenne', note:'Ramenée régulière entrecoupée de tirées et de pauses.'};
+  if(c.meteo==='orage'||c.temp>=18) return {v:'Rapide et erratique', note:'Couvrez du terrain, accélérez et changez de rythme pour déclencher des attaques réflexes.'};
+  return {v:'Moyenne et régulière', note:'Une ramenée linéaire avec quelques accélérations suffit le plus souvent.'};
+}
+
+/* ---------- Interface ---------- */
+let state={env:'lac',species:'tous',clarity:'claire',temp:16,wind:'ride',meteo:'nuageux',moment:'journee',structure:'libre',depth:'moyen'};
+const WATER={claire:['#7fc4c9','#3f8f9b'],teintee:['#8fb38c','#4f7c5e'],trouble:['#b0a06a','#7b6a3c'],boueuse:['#8d6a47','#5b3f27']};
+
+function renderForm(){
+  document.getElementById('form').innerHTML = GROUPS.map(g=>`
+    <fieldset><legend>${g.label}</legend><div class="chips">
+      ${g.opts.map(([v,l,col])=>{
+        const dis = g.key==='species' && !SPECIES_ENV[v].includes(state.env);
+        return `<button type="button" class="chip ${state[g.key]===v?'on':''}" data-k="${g.key}" data-v="${v}" ${dis?'disabled':''}>${col?`<span class="dot" style="background:${col}"></span>`:''}${l}</button>`;
+      }).join('')}
+    </div></fieldset>`).join('');
+}
+document.getElementById('form').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b||b.disabled) return;
+  state[b.dataset.k]=b.dataset.v;
+  if(b.dataset.k==='env' && !SPECIES_ENV[state.species].includes(state.env)) state.species = state.env==='mer'?'bar':'tous';
+  update();
+});
+const tempEl=document.getElementById('temp');
+tempEl.addEventListener('input',()=>{state.temp=+tempEl.value;update();});
+
+document.getElementById('presets').innerHTML = '<span class="sub" style="margin:4px 4px 0 0">Exemples :</span>'+PRESETS.map((p,i)=>`<button type="button" data-i="${i}">${p.name}</button>`).join('');
+document.getElementById('presets').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; state={...PRESETS[b.dataset.i].c}; tempEl.value=state.temp; update();});
+
+function tempLabel(t){return t<8?'froide':t<14?'fraîche':t<=22?'tempérée':'chaude';}
+
+function lureSVG(sw){
+  const [c1,c2,c3]=sw.map(s=>s[0]);
+  return `<svg viewBox="0 0 240 100"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c2||c1}"/><stop offset=".55" stop-color="${c1}"/><stop offset="1" stop-color="${c3||c1}"/></linearGradient></defs>
+  <path d="M18 50 C40 18 120 12 180 30 L222 14 L212 50 L222 86 L180 70 C120 88 40 82 18 50Z" fill="url(#lg)" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/>
+  <path d="M40 46 C80 38 140 38 176 46" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none"/>
+  <circle cx="42" cy="44" r="7" fill="#fff"/><circle cx="43" cy="44" r="4" fill="#111"/>
+  <path d="M8 58 L22 54 L20 64Z" fill="rgba(255,255,255,.7)"/>
+  <g stroke="#333" stroke-width="2" fill="none"><path d="M90 72 v10 m-6 6 a6 6 0 0 0 12 0"/><path d="M150 70 v10 m-6 6 a6 6 0 0 0 12 0"/></g></svg>`;
+}
+
+function update(){
+  renderForm();
+  const c=state;
+  document.getElementById('tempOut').innerHTML=`${c.temp} °C<small>${tempLabel(c.temp)}</small>`;
+  const [w1,w2]=WATER[c.clarity];
+  document.documentElement.style.setProperty('--water',w1);
+  document.documentElement.style.setProperty('--water2',w2);
+  document.getElementById('top').style.background=`linear-gradient(180deg,#16323a 0%,#1f4650 50%,${w2} 100%)`;
+
+  const pool=LURES.filter(l=>l.env.includes(c.env) && (c.species==='tous'||l.species.includes(c.species)));
+  const ranked=pool.map(l=>scoreLure(l,c)).sort((a,b)=>b.score-a.score);
+  const best=ranked[0], max=best.score, min=Math.min(...ranked.map(r=>r.score));
+  const col=colorAdvice(c), size=sizeAdvice(c,best.lure), anim=animAdvice(c,best.lure);
+  const why = best.why.length?best.why:['Bon compromis dans les conditions choisies'];
+  const pct=r=>Math.round(25+75*(r.score-min)/Math.max(1,max-min));
+
+  document.getElementById('results').innerHTML=`
+   <article class="panel hero fade">
+     <div class="txt">
+       <span class="tag">Notre recommandation</span>
+       <h3 class="serif">${best.lure.name}</h3>
+       <p class="rig">${best.lure.rig}</p>
+       <p style="margin:0">${best.lure.desc}</p>
+       <ul class="why">${why.map(w=>`<li>${w}</li>`).join('')}</ul>
+     </div>
+     <div class="visual">${lureSVG(col.sw)}<div class="cap">Coloris conseillé : ${col.title.toLowerCase()}</div></div>
+   </article>
+   <div class="grid3 fade">
+     <div class="panel"><h4>Couleur</h4><p class="big">${col.title}</p>
+       <div class="swatches">${col.sw.map(s=>`<div class="sw" style="background:${s[0]}"></div>`).join('')}</div>
+       <div class="swlab">${col.sw.map(s=>`<span>${s[1]}</span>`).join('')}</div>
+       <p class="sub" style="margin:8px 0 0">${col.text}</p></div>
+     <div class="panel"><h4>Taille</h4><p class="big">${size.v}</p><p class="sub" style="margin:0">${size.note}</p></div>
+     <div class="panel"><h4>Animation</h4><p class="big">${anim.v}</p><p class="sub" style="margin:0">${anim.note}</p></div>
+   </div>
+   <article class="panel alts fade">
+     <h2 class="serif" style="margin-bottom:10px">Si ça ne mord pas, essayez aussi</h2>
+     ${ranked.slice(0,5).map((r,i)=>`<div class="row"><span class="rank">${i+1}</span><div><b>${r.lure.name}</b><small>${r.lure.desc}</small></div><div class="bar" title="Indice d'adaptation"><i style="width:${pct(r)}%"></i></div></div>`).join('')}
+     <p class="note">La barre indique à quel point chaque leurre colle à vos conditions, par rapport aux autres.</p>
+   </article>`;
+}
+update();
+</script>
+</body>
+</html>
